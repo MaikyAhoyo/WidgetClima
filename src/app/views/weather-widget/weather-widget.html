@@ -1,0 +1,27 @@
+<div class="max-w-3xl mx-auto h-full flex items-center justify-center py-12">
+  <div class="max-w-3xl mx-auto p-6 bg-slate-50 rounded-2xl shadow-xl border border-slate-100">
+    <h2 class="text-3xl font-bold text-slate-800 mb-6 text-center">Clima</h2>
+
+    <app-search-bar (onSearch)="searchCity($event)"></app-search-bar>
+
+    <!-- Cargando -->
+    <div *ngIf="isLoading" class="flex justify-center my-12">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+    </div>
+
+    <!-- Error Message -->
+    <div
+      *ngIf="errorMessage"
+      class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 my-6 rounded"
+    >
+      <p class="font-medium">¡Ups!</p>
+      <p>{{ errorMessage }}</p>
+    </div>
+
+    <!-- Weather Content -->
+    <div *ngIf="weatherData && !isLoading" class="mt-6 grid gap-6">
+      <app-current-weather [weather]="weatherData.current"></app-current-weather>
+      <app-forecast-grid [forecast]="weatherData.forecast"></app-forecast-grid>
+    </div>
+  </div>
+</div>
